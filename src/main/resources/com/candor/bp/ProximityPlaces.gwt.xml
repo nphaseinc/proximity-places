@@ -47,11 +47,6 @@
 
 	<!-- start GWT Compiler Browser-sensitive deferred binding configuration -->
 
-	<!-- ie10 (~Standard DOMImpl) -->
-	<!-- ie10 will not be supported, but we need this setup as a convenience 
-		checking mechanism because IE versions <= 10 cannot fallback to anything 
-		other that IE specific permutations -->
-	<set-property name="user.agent" value="ie10" />
 	<!-- Firefox 3.0+, ie11 (Standard DOMImpl) -->
 	<extend-property name="user.agent" values="gecko1_8" />
 	<!-- Chrome, Safari, Opera 15+ (Standard DOMImpl) -->
