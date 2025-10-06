@@ -1,8 +1,5 @@
-<!DOCTYPE ui:UiBinder SYSTEM "http://dl.google.com/gwt/DTD/xhtml.ent">
 <ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
-	xmlns:g="urn:import:com.google.gwt.user.client.ui">
-	<ui:style>
-	
-	</ui:style>
-	<g:SimpleLayoutPanel ui:field="context" />
+             xmlns:g="urn:import:com.google.gwt.user.client.ui">
+    <!-- The wrapped widget must support RequiresResize -->
+    <g:SimpleLayoutPanel ui:field="root"/>
 </ui:UiBinder>

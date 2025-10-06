@@ -2,8 +2,15 @@ Proximity Places™
 =================
 GWT thick/fat client web application exposing a small set of 'gwit' cool features through the use of Google Places API.
 
-Building, Running and Packaging
+Building, Running and Packaging - Standard
 -------------------------------
+
+TLDR:
+```bash
+mvn -Pdevelopment clean package gwt:compile -DskipTests
+mvn -Pdevelopment gwt:run
+```
+
 This project has be created using **gwt-maven-plugin 2.8.1 archtype** and it is **primarily a [Maven](https://maven.apache.org/) project**. The `pom.xml` file covers the following aspects(for now):
 
 1. **Profile management**: i.e. development, development-compile-report
@@ -30,4 +37,22 @@ Option 01: Run Eclipse maven run configuration 'proximity-places-generateDevComp
 
 Option 02: Run shell script 'generate-dev-compile-report.sh' which after the run will also provide you with the means of auto-open the report in your browser.
 
-To be extended....
+
+## Building, Running and Packaging - Spring Boot
+
+
+#### Build
+```bash
+mvn clean package -DskipTests
+```
+
+
+#### run boot + codeserver
+
+```bash
+mvn spring-boot:run
+mvn -P gwt-dev gwt:codeserver # in a different terminal
+```
+
+#### Access
+http://localhost:8080/proximity-places.html

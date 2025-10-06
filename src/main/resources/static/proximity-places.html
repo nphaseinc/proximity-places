@@ -25,7 +25,31 @@
 <!-- If you add any GWT meta tags, they must   -->
 <!-- be added before this line.                -->
 <!--                                           -->
-<script type="text/javascript" src="ProximityPlaces/ProximityPlaces.nocache.js"></script>
+<!--<script type="text/javascript" src="ProximityPlaces/ProximityPlaces.nocache.js"></script>-->
+
+    <script>
+        (function() {
+            var MODULE = "ProximityPlaces";
+
+            // Some CodeServers mount with the full module path, others with the short name.
+            // Try both; keep the first that loads.
+            var candidates = [
+                "http://127.0.0.1:9876/com.candor.bp." + MODULE + "/" + MODULE + ".nocache.js",
+                "http://127.0.0.1:9876/" + MODULE + "/" + MODULE + ".nocache.js",
+                // Fallback to the app-served compiled script (works after mvn gwt:compile)
+                MODULE + "/" + MODULE + ".nocache.js"
+            ];
+
+            function tryNext(i) {
+                if (i >= candidates.length) return;
+                var s = document.createElement("script");
+                s.src = candidates[i];
+                s.onerror = function() { this.remove(); tryNext(i + 1); };
+                document.head.appendChild(s);
+            }
+            tryNext(0);
+        })();
+    </script>
 </head>
 
 <!--                                           -->

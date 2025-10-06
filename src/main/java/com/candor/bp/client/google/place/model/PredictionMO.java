@@ -17,12 +17,6 @@ public class PredictionMO extends PredictionDTO {
 	 */
 	private transient String action;
 
-	/* constructor */
-
-	public PredictionMO() {
-		// nothing to do
-	}
-
 	public PredictionMO(String id, String placeId, String description) {
 		this.id = id;
 		this.placeId = placeId;
